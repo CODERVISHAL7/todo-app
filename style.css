@@ -155,3 +155,86 @@ button {
         padding: 10px;
     }
 }
+
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+#themeToggle {
+    background: #f0f0f0;
+    font-size: 20px;
+    padding: 10px;
+}
+
+/* Dark Theme */
+body.dark {
+    background: linear-gradient(135deg, #141e30, #243b55);
+}
+
+body.dark .todo-card {
+    background: #1e293b;
+    color: white;
+}
+
+body.dark h1 {
+    color: white;
+}
+
+body.dark .subtitle {
+    color: #94a3b8;
+}
+
+body.dark input {
+    background: #334155;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark input::placeholder {
+    color: #cbd5e1;
+}
+
+body.dark .filter {
+    background: #334155;
+    color: white;
+}
+
+body.dark .filter.active {
+    background: #667eea;
+}
+
+body.dark .task span {
+    color: #e2e8f0;
+}
+
+body.dark .task.completed span {
+    color: #94a3b8;
+}
+
+body.dark .task {
+    border-bottom-color: #334155;
+}
+
+body.dark .footer {
+    color: #cbd5e1;
+}
+
+body.dark #clearCompleted {
+    color: #a5b4fc;
+}
+
+/* Smooth Theme Transition */
+body,
+.todo-card,
+input,
+button,
+.task {
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease;
+}
