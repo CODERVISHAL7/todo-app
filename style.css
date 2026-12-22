@@ -155,3 +155,56 @@ button {
         padding: 10px;
     }
 }
+
+
+/* Priority Selector */
+#priorityInput {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: white;
+    color: #333;
+    cursor: pointer;
+}
+
+/* Priority Labels */
+.priority {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.priority.high {
+    background: #ffe0e0;
+    color: #d63031;
+}
+
+.priority.medium {
+    background: #fff0cc;
+    color: #b7791f;
+}
+
+.priority.low {
+    background: #d9fbe4;
+    color: #218838;
+}
+
+/* Dark Mode Selector */
+body.dark #priorityInput {
+    background: #334155;
+    color: white;
+    border-color: #475569;
+}
+
+/* Responsive Layout */
+@media (max-width: 450px) {
+    .input-section {
+        flex-wrap: wrap;
+    }
+
+    .input-section input {
+        min-width: 100%;
+    }
+}

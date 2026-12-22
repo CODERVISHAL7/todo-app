@@ -1,4 +1,5 @@
 
+const priorityInput = document.getElementById("priorityInput");
 const taskInput = document.getElementById("taskInput");
 const addBtn = document.getElementById("addBtn");
 const taskList = document.getElementById("taskList");
@@ -46,8 +47,14 @@ function renderTasks() {
             renderTasks();
         });
 
+       
         const span = document.createElement("span");
         span.textContent = task.text;
+
+        const priorityBadge = document.createElement("small");
+        priorityBadge.className = `priority ${task.priority || "medium"}`;
+        priorityBadge.textContent = task.priority || "medium";
+
 
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Delete";
@@ -59,7 +66,7 @@ function renderTasks() {
             renderTasks();
         });
 
-        li.append(checkbox, span, deleteBtn);
+        li.append(checkbox, span, priorityBadge, deleteBtn);
         taskList.appendChild(li);
     });
 
@@ -68,8 +75,10 @@ function renderTasks() {
     taskCount.textContent = `${pending} tasks left`;
 }
 
+
 function addTask() {
     const text = taskInput.value.trim();
+    const priority = priorityInput.value;
 
     if (text === "") {
         alert("Please enter a task!");
@@ -79,7 +88,8 @@ function addTask() {
     tasks.push({
         id: Date.now(),
         text: text,
-        completed: false
+        completed: false,
+        priority: priority
     });
 
     taskInput.value = "";
@@ -87,6 +97,7 @@ function addTask() {
     saveTasks();
     renderTasks();
 }
+
 
 addBtn.addEventListener("click", addTask);
 
